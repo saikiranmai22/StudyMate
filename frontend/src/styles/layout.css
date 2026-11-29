@@ -92,6 +92,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width:0;
 
   padding: 12px 6px;
   border-top: 1px solid var(--border);
@@ -114,13 +115,26 @@
 
 .user-details {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.user-details strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .user-details span {
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Main area */
@@ -262,5 +276,115 @@
 
   .ai-status {
     display: none;
+  }
+}
+
+
+/* Profile dropdown */
+
+.profile-menu-wrapper {
+  position: relative;
+}
+
+.header-avatar {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.header-avatar:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.15);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 250px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  animation: profileDropdownIn 0.15s ease;
+}
+
+.profile-dropdown-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  min-width: 0;
+}
+
+.profile-dropdown-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.profile-dropdown-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.profile-dropdown-details strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.profile-dropdown-details span {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+
+.profile-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #f87171;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.profile-logout:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+@keyframes profileDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

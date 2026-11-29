@@ -20,7 +20,23 @@ public class DocumentRetrievalService {
         this.similarityCalculator = similarityCalculator;
     }
 
-    public List<RetrievedChunkResponse> retrievedChunkResponseList(Long documentId, String question, int topK){
+    // Existing single-document retrieval remains supported.
+    public List<RetrievedChunkResponse> retrievedChunkResponseList(
+            Long documentId,
+            String question,
+            int topK
+    ) {
+        return retrievedChunkResponseList(
+                List.of(documentId),
+                question,
+                topK
+        );
+    }
+
+    public List<RetrievedChunkResponse> retrievedChunkResponseList(List<Long> documentIds, String question, int topK){
+        if(documentIds==null|| documentIds.isEmpty()){
+            throw new IllegalStateException("At least one document is required");
+        }
         if(question==null|| question.isBlank()){
             throw new IllegalStateException("Question cannot be empty");
         }
@@ -31,18 +47,18 @@ public class DocumentRetrievalService {
         List<Double> questionEmbedding= geminiEmbeddingClient.generateDocumentEmbedding("Student question", question);
 
         //Fetch all chunks belonging to this document
-        List<DocumentChunk> chunks= documentChunkRepository.findAllByDocument_IdOrderByChunkIndexAsc(documentId);
+        List<DocumentChunk> chunks= documentChunkRepository.findAllByDocument_IdIn(documentIds);
 
-        for (DocumentChunk chunk : chunks) {
-            if (chunk.getEmbedding() == null) {
-                continue;
-            }
-        }
+//        for (DocumentChunk chunk : chunks) {
+//            if (chunk.getEmbedding() == null) {
+//                continue;
+//            }
+//        }
 
         return chunks.stream().filter(chunk-> chunk.getEmbedding() !=null).map(chunk->{
             //Calculate similarity for each chunk
             double similarity= similarityCalculator.calculateCosineSimilarity(questionEmbedding, chunk.getEmbedding());
-            return new RetrievedChunkResponse(chunk.getId(),chunk.getContent(),chunk.getPageStart(),chunk.getPageEnd(),similarity);
+            return new RetrievedChunkResponse(chunk.getId(),chunk.getDocument().getId(), chunk.getDocument().getOriginalFilename(), chunk.getContent(),chunk.getPageStart(),chunk.getPageEnd(),similarity);
 
         }).sorted( //Sort from highest similarity to lowest
                 Comparator.comparing(RetrievedChunkResponse::similarityScore).reversed()

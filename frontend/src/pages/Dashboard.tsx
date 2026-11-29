@@ -1,7 +1,14 @@
+
+import { useAuth } from "../context/AuthContext";
+
 export default function Dashboard() {
+  const { user } = useAuth();
+
   return (
     <div>
-      <h1 className="page-title">Welcome to StudyMate</h1>
+      <h1 className="page-title">
+        Welcome back, {user?.username ?? "Student"}!
+      </h1>
 
       <p className="page-description">
         Continue learning and explore your study materials.

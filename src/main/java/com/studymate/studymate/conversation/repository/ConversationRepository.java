@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.repository.EntityGraph;
 
 import java.util.*;
 
@@ -20,7 +21,11 @@ public interface ConversationRepository extends JpaRepository<Conversation, Long
     //Retrieve one conversation only if it belongs to the specified workspace.
 
     //Find this conversation only if its workspace belongs to the specified user.
-    Optional<Conversation> findByIdAndWorkspace_User_Id(Long conversationId, Long userId);
+    @EntityGraph(attributePaths = "selectedDocuments")
+    Optional<Conversation> findByIdAndWorkspace_User_Id(
+            Long conversationId,
+            Long userId
+    );
 
     //This allows you to display recently active conversations first.
     @Modifying //This query changes data. Don't treat it as a normal SELECT query. It is used with UPDATE and DELETE queries.
@@ -31,6 +36,7 @@ public interface ConversationRepository extends JpaRepository<Conversation, Long
     SET c.updatedAt = CURRENT_TIMESTAMP
     WHERE c.id = :conversationId
 """)
+
     //@Param → Connects the Java parameter to the query
     void updateActivity(@Param("conversationId") Long conversationId);
 }

@@ -5,6 +5,7 @@ import com.studymate.studymate.document.dto.ChatResponse;
 import com.studymate.studymate.document.dto.ChatSourceResponse;
 import com.studymate.studymate.document.dto.RetrievedChunkResponse;
 import com.studymate.studymate.document.entity.Document;
+import com.studymate.studymate.document.entity.DocumentStatus;
 import com.studymate.studymate.document.repository.DocumentRepository;
 import com.studymate.studymate.user.entity.User;
 import com.studymate.studymate.workspace.repository.WorkspaceRepository;
@@ -29,15 +30,43 @@ public class DocumentChatService {
         this.geminiChatClient = geminiChatClient;
     }
 
-    public ChatResponse askQuestion(Long workspaceId, Long documentId, User user, ChatRequest request){
+    // Keep existing single-document API working.
+    public ChatResponse askQuestion(
+            Long workspaceId,
+            Long documentId,
+            User user,
+            ChatRequest request
+    ) {
+
+        return askQuestion(
+                workspaceId,
+                List.of(documentId),
+                user,
+                request
+        );
+    }
+
+    public ChatResponse askQuestion(Long workspaceId, List<Long> documentIds, User user, ChatRequest request){
         //Verify workspace ownership
         workspaceRepository.findByIdAndUser_Id(workspaceId,user.getId()).orElseThrow(()-> new IllegalStateException("Workspace not found"));
+
+        if (documentIds == null || documentIds.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "At least one document is required"
+            );
+        }
         //Verify document belongs to this workspace
-        Document document= documentRepository.findByIdAndWorkspace_Id(documentId,workspaceId).orElseThrow(()-> new IllegalStateException("Document not found"));
+        List<Document> documents= documentRepository.findAllByIdInAndWorkspace_IdAndStatus(documentIds,workspaceId, DocumentStatus.COMPLETED);
+        if (documents.size() != documentIds.stream().distinct().count()) {
+            throw new IllegalArgumentException(
+                    "One or more documents are invalid or unavailable"
+            );
+        }
+
         int topK= request.topk()==null?5:request.topk();
 
         //Retrieve relevant chunks
-        List<RetrievedChunkResponse> chunks= retrievalService.retrievedChunkResponseList(document.getId(),request.question(),topK);
+        List<RetrievedChunkResponse> chunks= retrievalService.retrievedChunkResponseList(documentIds,request.question(),topK);
 
         //Handle empty retrieval results
         if (chunks.isEmpty()){
@@ -53,6 +82,8 @@ public class DocumentChatService {
         //Convert retrieved chunks into source DTOs
         List<ChatSourceResponse> sourceResponses= chunks.stream().map(chunk-> new ChatSourceResponse(
                 chunk.chunkId(),
+                chunk.documentId(),
+                chunk.documentName(),
                 chunk.pageStart(),
                 chunk.pageEnd(),
                 chunk.similarityScore()

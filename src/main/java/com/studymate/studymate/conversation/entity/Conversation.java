@@ -4,6 +4,9 @@ import com.studymate.studymate.workspace.entity.Workspace;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import com.studymate.studymate.document.entity.Document;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import java.time.LocalDateTime;
 
@@ -27,6 +30,14 @@ public class Conversation {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "conversation_documents",
+            joinColumns = @JoinColumn(name = "conversation_id"),
+            inverseJoinColumns = @JoinColumn(name = "document_id")
+    )
+    private Set<Document> selectedDocuments = new LinkedHashSet<>();
 
     protected Conversation() {
         // Required by JPA
@@ -56,6 +67,10 @@ public class Conversation {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public Set<Document> getSelectedDocuments() {
+        return selectedDocuments;
     }
 
     public void updateTitle(String title){

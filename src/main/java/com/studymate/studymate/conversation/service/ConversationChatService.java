@@ -10,25 +10,26 @@ import com.studymate.studymate.conversation.repository.MessageRepository;
 import com.studymate.studymate.document.dto.ChatRequest;
 import com.studymate.studymate.document.dto.ChatResponse;
 import com.studymate.studymate.document.entity.Document;
-import com.studymate.studymate.document.repository.DocumentRepository;
+//import com.studymate.studymate.document.repository.DocumentRepository;
 import com.studymate.studymate.document.service.DocumentChatService;
 import com.studymate.studymate.user.entity.User;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.List;
+
 @Service
 public class ConversationChatService {
     private final ConversationRepository conversationRepository;
     private final MessageRepository messageRepository;
-    private final DocumentRepository documentRepository;
+//    private final DocumentRepository documentRepository;
     private final DocumentChatService documentChatService;
     private final ObjectMapper objectMapper;
 
-    public ConversationChatService(ConversationRepository conversationRepository, MessageRepository messageRepository, DocumentRepository documentRepository, DocumentChatService documentChatService, ObjectMapper objectMapper) {
+    public ConversationChatService(ConversationRepository conversationRepository, MessageRepository messageRepository, DocumentChatService documentChatService, ObjectMapper objectMapper) {
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
-        this.documentRepository = documentRepository;
         this.documentChatService = documentChatService;
         this.objectMapper = objectMapper;
     }
@@ -36,15 +37,20 @@ public class ConversationChatService {
     public MessageResponse askQuestion(Long conversationId, User user, ConversationChatRequest request){
         //Verify conversation ownership by checking whether the workspace it is in belongs to the user
         Conversation conversation= conversationRepository.findByIdAndWorkspace_User_Id(conversationId, user.getId()).orElseThrow(()->new IllegalStateException("Conversation not found"));
-        //Verify document belongs to this conversation's workspace
-        Document document= documentRepository.findByIdAndWorkspace_Id(request.documentId(),conversation.getWorkspace().getId()).orElseThrow(()->new IllegalStateException("Document not found in this workspace"));
+
+        List<Long> documentIds= conversation.getSelectedDocuments().stream().map(document -> document.getId()).toList();
+        if (documentIds.isEmpty()) {
+            throw new IllegalStateException(
+                    "This conversation has no selected documents"
+            );
+        }
 
         //save the question asked by the user
         Message userMessage= new Message(conversation, MessageRole.USER,request.question(),null); //sources is null
         messageRepository.save(userMessage);
 
         //generate the answer for the users question
-        ChatResponse chatResponse= documentChatService.askQuestion(conversation.getWorkspace().getId(), document.getId(), user, new ChatRequest(request.question(),request.topK()));
+        ChatResponse chatResponse= documentChatService.askQuestion(conversation.getWorkspace().getId(), documentIds, user, new ChatRequest(request.question(),request.topK()));
 
         //convert the sources into JSON
 //        JsonNode sources= objectMapper.valueToTree(chatResponse.sources());

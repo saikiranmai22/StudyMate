@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import StudyMateLogo from "../brand/StudyMateLogo";
+import { useAuth } from "../../context/AuthContext";
 
 interface SidebarProps {
   collapsed: boolean;
@@ -42,6 +43,16 @@ export default function Sidebar({
   collapsed,
   onToggle,
 }: SidebarProps) {
+    const { user } = useAuth();
+
+    const initials = user?.username
+      ? user.username
+          .split(" ")
+          .map((part) => part[0])
+          .join("")
+          .slice(0, 2)
+          .toUpperCase()
+      : "S";
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
 
@@ -89,12 +100,14 @@ export default function Sidebar({
       </div>
 
       <div className="sidebar-footer">
-        <div className="user-avatar">S</div>
+        <div className="user-avatar">
+          {initials}
+        </div>
 
         {!collapsed && (
           <div className="user-details">
-            <strong>Student</strong>
-            <span>StudyMate Account</span>
+            <strong>{user?.username ?? "Student"}</strong>
+            <span>{user?.email ?? "StudyMate Account"}</span>
           </div>
         )}
       </div>
@@ -102,3 +115,4 @@ export default function Sidebar({
     </aside>
   );
 }
+

@@ -1,6 +1,7 @@
 package com.studymate.studymate.conversation.dto;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record ConversationResponse(
         Long id,
@@ -11,6 +12,8 @@ public record ConversationResponse(
 
         LocalDateTime updatedAt,
 
-        long messageCount
+        long messageCount,
+
+        List<ConversationDocumentResponse> selectedDocuments
 ) {
 }
