@@ -6,7 +6,7 @@ import com.studymate.studymate.note.dto.NoteResponse;
 import com.studymate.studymate.note.dto.UpdateNoteRequest;
 import com.studymate.studymate.note.service.NoteService;
 import jakarta.validation.Valid;
-import org.aspectj.weaver.ast.Not;
+
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 

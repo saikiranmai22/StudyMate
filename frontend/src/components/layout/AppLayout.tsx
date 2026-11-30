@@ -17,7 +17,13 @@ export default function AppLayout() {
     "/settings": "Settings",
   };
 
-  const title = pageTitles[location.pathname] ?? "StudyMate";
+  const path = location.pathname;
+
+  const title = path.includes("/notes")
+    ? "Workspace Notes"
+    : path.includes("/conversations/")
+      ? "AI Conversation"
+      : pageTitles[path] ?? "StudyMate";
 
   function toggleSidebar() {
     setCollapsed((previous) => !previous);

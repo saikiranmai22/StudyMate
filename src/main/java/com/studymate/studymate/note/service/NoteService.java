@@ -80,7 +80,7 @@ public class NoteService {
         return toResponse(note);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public NoteResponse updateNote(Long noteId, User user, UpdateNoteRequest request){
         Note note= noteRepository.findByIdAndWorkspace_User_Id(noteId, user.getId()).orElseThrow(()-> new IllegalStateException("Note not found"));
         note.update(request.title(), request.content());

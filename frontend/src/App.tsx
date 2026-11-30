@@ -20,6 +20,7 @@ import WorkspaceDetails from "./pages/WorkspaceDetails";
 import WorkspaceConversations from "./pages/WorkspaceConversations";
 import WorkspaceConversationChat from "./pages/WorkspaceConversationChat";
 import Notes from "./pages/Notes";
+import WorkspaceNotesPage from "./pages/WorkspaceNotesPage";
 import Settings from "./pages/Settings";
 
 function App() {
@@ -63,6 +64,11 @@ function App() {
               <Route
                 path="/notes"
                 element={<Notes />}
+              />
+
+              <Route
+                path="/workspaces/:workspaceId/notes"
+                element={<WorkspaceNotesPage />}
               />
 
               <Route

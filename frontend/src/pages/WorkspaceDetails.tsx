@@ -277,7 +277,7 @@ export default function WorkspaceDetails() {
 
         <button
           className="workspace-feature-card"
-          onClick={() => navigate("/notes")}
+          onClick={() => navigate(`/workspaces/${id}/notes`)}
         >
           <div className="workspace-feature-top">
             <div className="workspace-feature-icon-box">

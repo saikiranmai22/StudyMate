@@ -7,6 +7,8 @@ import {
   LoaderCircle,
   Send,
   Sparkles,
+  BookmarkPlus,
+  Check,
 } from "lucide-react";
 
 import {
@@ -17,6 +19,7 @@ import {
 import type { Message } from "../types/conversation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { saveAiResponseAsNote } from "../services/noteService";
 
 export default function WorkspaceConversationChat() {
   const { workspaceId, conversationId } = useParams<{
@@ -36,6 +39,22 @@ export default function WorkspaceConversationChat() {
 
   const workspaceNumber = Number(workspaceId);
   const conversationNumber = Number(conversationId);
+
+  const [savingMessageId, setSavingMessageId] = useState<number | null>(null);
+
+  const [savedMessageIds, setSavedMessageIds] = useState<Set<number>>(
+    new Set()
+  );
+
+  const [noteSaveFeedback, setNoteSaveFeedback] = useState<{
+    messageId: number;
+    text: string;
+    isError: boolean;
+  } | null>(null);
+
+  const [showSaveNoteModal, setShowSaveNoteModal] = useState(false);
+  const [noteTitle, setNoteTitle] = useState("");
+  const [selectedMessage, setSelectedMessage] = useState<Message | null>(null);
 
   useEffect(() => {
     if (
@@ -136,6 +155,53 @@ export default function WorkspaceConversationChat() {
       setSending(false);
     }
   }
+
+    function openSaveNoteModal(message: Message) {
+      setSelectedMessage(message);
+      setNoteTitle("");
+      setShowSaveNoteModal(true);
+    }
+
+    async function handleSaveAsNote() {
+      if (!selectedMessage || !noteTitle.trim()) {
+        return;
+      }
+
+      try {
+        setSavingMessageId(selectedMessage.id);
+
+        await saveAiResponseAsNote(
+          selectedMessage.id,
+          noteTitle.trim()
+        );
+
+        setSavedMessageIds((current) => {
+          const updated = new Set(current);
+          updated.add(selectedMessage.id);
+          return updated;
+        });
+
+        setNoteSaveFeedback({
+          messageId: selectedMessage.id,
+          text: "Saved to Workspace Notes!",
+          isError: false,
+        });
+
+        setShowSaveNoteModal(false);
+        setSelectedMessage(null);
+        setNoteTitle("");
+      } catch (error) {
+        console.error("Save AI response error:", error);
+
+        setNoteSaveFeedback({
+          messageId: selectedMessage.id,
+          text: "Unable to save this response.",
+          isError: true,
+        });
+      } finally {
+        setSavingMessageId(null);
+      }
+    }
 
   function formatPageRange(pageStart: number, pageEnd: number) {
     return pageStart === pageEnd
@@ -284,6 +350,48 @@ export default function WorkspaceConversationChat() {
                       ))}
                     </div>
                   )}
+              {isAssistant && (
+                <div className="chat-save-note-section">
+                  <button
+                    type="button"
+                    className="chat-save-note-button"
+                    onClick={() => openSaveNoteModal(message)}
+                    disabled={
+                      savingMessageId !== null ||
+                      savedMessageIds.has(message.id)
+                    }
+                  >
+                    {savedMessageIds.has(message.id) ? (
+                      <>
+                        <Check size={15} />
+                        Saved to Notes
+                      </>
+                    ) : savingMessageId === message.id ? (
+                      <>
+                        <LoaderCircle size={15} className="chat-spinner" />
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <BookmarkPlus size={15} />
+                        Save as Note
+                      </>
+                    )}
+                  </button>
+
+                  {noteSaveFeedback?.messageId === message.id && (
+                    <span
+                      className={
+                        noteSaveFeedback.isError
+                          ? "chat-note-error"
+                          : "chat-note-success"
+                      }
+                    >
+                      {noteSaveFeedback.text}
+                    </span>
+                  )}
+                </div>
+              )}
                 </div>
               </div>
             );
@@ -345,6 +453,58 @@ export default function WorkspaceConversationChat() {
           Enter to send · Shift + Enter for a new line
         </p>
       </footer>
+      {showSaveNoteModal && (
+        <div className="note-modal-overlay">
+          <div className="note-modal">
+            <div className="note-modal-header">
+              <div>
+                <span className="note-modal-eyebrow">STUDYMATE NOTES</span>
+                <h2>Save as a note</h2>
+              </div>
+
+              <button
+                className="note-modal-close"
+                onClick={() => setShowSaveNoteModal(false)}
+                disabled={savingMessageId !== null}
+              >
+                ×
+              </button>
+            </div>
+
+            <p>Give this AI response a title so you can find it later.</p>
+
+            <label htmlFor="ai-note-title">Note title</label>
+
+            <input
+              id="ai-note-title"
+              type="text"
+              placeholder="e.g. Understanding RAG"
+              value={noteTitle}
+              maxLength={200}
+              onChange={(e) => setNoteTitle(e.target.value)}
+              autoFocus
+            />
+
+            <div className="note-modal-actions">
+              <button
+                className="note-modal-cancel"
+                onClick={() => setShowSaveNoteModal(false)}
+                disabled={savingMessageId !== null}
+              >
+                Cancel
+              </button>
+
+              <button
+                className="note-modal-save"
+                onClick={handleSaveAsNote}
+                disabled={!noteTitle.trim() || savingMessageId !== null}
+              >
+                {savingMessageId !== null ? "Saving..." : "Save note"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

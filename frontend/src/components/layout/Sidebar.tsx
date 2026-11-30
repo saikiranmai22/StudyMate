@@ -2,7 +2,6 @@ import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   FolderKanban,
-  NotebookPen,
   Settings,
   PanelLeftClose,
   PanelLeftOpen,
@@ -26,11 +25,6 @@ const navigationItems = [
     name: "Workspaces",
     path: "/workspaces",
     icon: FolderKanban,
-  },
-  {
-    name: "Notes",
-    path: "/notes",
-    icon: NotebookPen,
   },
   {
     name: "Settings",

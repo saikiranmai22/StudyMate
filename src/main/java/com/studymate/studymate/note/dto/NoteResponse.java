@@ -9,6 +9,6 @@ public record NoteResponse(
         String title,
         String content,
         LocalDateTime createdAt,
-        LocalDateTime updateAt
+        LocalDateTime updatedAt
 ) {
 }

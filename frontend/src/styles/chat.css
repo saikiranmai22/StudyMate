@@ -535,3 +535,158 @@
   color: var(--primary);
   text-decoration: underline;
 }
+
+.chat-save-note-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.chat-save-note-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #e5defb;
+  border-radius: 8px;
+  background: #f7f4ff;
+  color: #7251d5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chat-save-note-button:hover:not(:disabled) {
+  background: #eee8ff;
+}
+
+.chat-save-note-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.chat-note-success {
+  color: #15803d;
+  font-size: 12px;
+}
+
+.chat-note-error {
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.note-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 20, 45, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.note-modal {
+  width: 100%;
+  max-width: 430px;
+  padding: 25px;
+  border: 1px solid #eee9fa;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(30, 20, 60, 0.18);
+}
+
+.note-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.note-modal-eyebrow {
+  color: #8b76d8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.note-modal-header h2 {
+  margin: 6px 0 0;
+  color: #29243c;
+  font-size: 21px;
+}
+
+.note-modal > p {
+  margin: 14px 0 20px;
+  color: #777487;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.note-modal > label {
+  display: block;
+  margin-bottom: 8px;
+  color: #393449;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.note-modal > input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #e5e0ef;
+  border-radius: 9px;
+  outline: none;
+  color: #302b40;
+  font: inherit;
+  font-size: 13px;
+}
+
+.note-modal > input:focus {
+  border-color: #9277e8;
+  box-shadow: 0 0 0 3px rgba(146, 119, 232, 0.12);
+}
+
+.note-modal-close {
+  border: none;
+  background: transparent;
+  color: #888397;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.note-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.note-modal-actions button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note-modal-cancel {
+  border: 1px solid #e7e3ef;
+  background: #fff;
+  color: #625d70;
+}
+
+.note-modal-save {
+  border: none;
+  background: #7957d5;
+  color: #fff;
+}
+
+.note-modal-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
