@@ -17,3 +17,20 @@ export interface CreateConversationRequest {
   title?: string;
   documentIds: number[];
 }
+
+export interface ChatSource {
+  chunkId: number;
+  documentId: number;
+  documentName: string;
+  pageStart: number;
+  pageEnd: number;
+  similarityScore: number;
+}
+
+export interface Message {
+  id: number;
+  role: "USER" | "ASSISTANT";
+  content: string;
+  sources?: ChatSource[] | null;
+  createdAt: string;
+}

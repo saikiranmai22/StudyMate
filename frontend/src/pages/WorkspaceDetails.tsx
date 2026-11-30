@@ -8,12 +8,10 @@ import {
   Upload,
   MessageSquare,
   NotebookPen,
+  ArrowUpRight,
 } from "lucide-react";
 
-import {
-  getWorkspaceById,
-} from "../services/workspaceService";
-
+import { getWorkspaceById } from "../services/workspaceService";
 import {
   getDocuments,
   uploadDocument,
@@ -128,12 +126,12 @@ export default function WorkspaceDetails() {
   }
 
   if (loading) {
-    return <div className="page-loading">Loading workspace...</div>;
+    return <div className="workspace-state">Loading workspace...</div>;
   }
 
   if (error && !workspace) {
     return (
-      <div className="page-error">
+      <div className="workspace-state error-state">
         <p>{error}</p>
         <button
           className="btn"
@@ -150,31 +148,35 @@ export default function WorkspaceDetails() {
   return (
     <div className="workspace-details-page">
       <button
-        className="back-button"
+        className="workspace-back-button"
         onClick={() => navigate("/workspaces")}
       >
         <ArrowLeft size={17} />
         Back to workspaces
       </button>
 
-      <div className="workspace-details-heading">
+      <div className="workspace-details-header">
         <div>
+          <span className="workspace-eyebrow">YOUR STUDY SPACE</span>
           <h1>{workspace.name}</h1>
           <p>
-            {workspace.description || "Your personal study workspace."}
+            {workspace.description ||
+              "Your personal study workspace."}
           </p>
         </div>
       </div>
 
-      <section className="study-materials-section">
-        <div className="section-heading">
+      <section className="documents-section">
+        <div className="documents-heading">
           <div>
             <h2>Study materials</h2>
-            <p>Upload and manage your PDF documents.</p>
+            <p>
+              Upload and manage the PDFs you want to study with AI.
+            </p>
           </div>
 
           <button
-            className="btn btn-primary"
+            className="btn btn-primary workspace-upload-button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
           >
@@ -192,50 +194,49 @@ export default function WorkspaceDetails() {
         </div>
 
         {uploading && (
-          <div className="upload-progress-container">
-            <p>Uploading PDF... {uploadProgress}%</p>
-            <div className="upload-progress-track">
+          <div className="upload-progress">
+            <span>Uploading PDF... {uploadProgress}%</span>
+            <div className="progress-track">
               <div
-                className="upload-progress-fill"
+                className="progress-fill"
                 style={{ width: `${uploadProgress}%` }}
               />
             </div>
           </div>
         )}
 
-        {error && <p className="form-error">{error}</p>}
+        {error && <p className="document-message error-message">{error}</p>}
+
         {uploadMessage && (
-          <p className="upload-success">{uploadMessage}</p>
+          <p className="document-message success-message">
+            {uploadMessage}
+          </p>
         )}
 
         {documents.length === 0 ? (
-          <div className="workspace-empty">
-            <FileText size={32} />
+          <div className="documents-empty">
+            <div className="documents-empty-icon">
+              <FileText size={27} />
+            </div>
             <h3>No study materials yet</h3>
-            <p>Upload a PDF to start studying with AI.</p>
-            <button
-              className="btn btn-primary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              <Upload size={16} />
-              Upload your first PDF
-            </button>
+            <p>
+              Upload your first PDF to start asking questions and
+              learning with AI.
+            </p>
           </div>
         ) : (
           <div className="document-list">
             {documents.map((document) => (
               <div className="document-item" key={document.id}>
-                <div className="document-icon">
-                  <FileText size={20} />
-                </div>
+                <FileText size={21} />
 
                 <div className="document-info">
-                  <h3>{document.originalFilename}</h3>
-                  <p>
+                  <strong>{document.originalFilename}</strong>
+                  <span>
                     {formatFileSize(document.fileSizeBytes)}
                     {document.pageCount != null &&
                       ` · ${document.pageCount} pages`}
-                  </p>
+                  </span>
                 </div>
 
                 <span
@@ -249,36 +250,51 @@ export default function WorkspaceDetails() {
         )}
       </section>
 
-      <section className="workspace-features-grid">
+      <section className="workspace-features">
         <button
           className="workspace-feature-card"
           onClick={() =>
             navigate(`/workspaces/${id}/conversations`)
           }
         >
-          <div className="feature-card-icon">
-            <MessageSquare size={23} />
+          <div className="workspace-feature-top">
+            <div className="workspace-feature-icon-box">
+              <MessageSquare size={22} />
+            </div>
+            <ArrowUpRight size={19} className="feature-arrow" />
           </div>
+
           <h3>AI Conversations</h3>
           <p>
-            Ask questions and understand information across your
-            selected PDFs.
+            Chat with your AI study assistant. Ask questions and
+            understand information across your selected PDFs.
           </p>
-          <span>Explore conversations →</span>
+
+          <span className="workspace-feature-action">
+            Explore conversations <span>→</span>
+          </span>
         </button>
 
         <button
           className="workspace-feature-card"
           onClick={() => navigate("/notes")}
         >
-          <div className="feature-card-icon">
-            <NotebookPen size={23} />
+          <div className="workspace-feature-top">
+            <div className="workspace-feature-icon-box">
+              <NotebookPen size={22} />
+            </div>
+            <ArrowUpRight size={19} className="feature-arrow" />
           </div>
+
           <h3>Workspace Notes</h3>
           <p>
-            Review and manage your saved study notes.
+            Keep important concepts, explanations and study notes
+            organised in one place.
           </p>
-          <span>Explore notes →</span>
+
+          <span className="workspace-feature-action">
+            Explore notes <span>→</span>
+          </span>
         </button>
       </section>
     </div>

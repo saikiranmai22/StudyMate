@@ -18,6 +18,7 @@ import Dashboard from "./pages/Dashboard";
 import Workspaces from "./pages/Workspaces";
 import WorkspaceDetails from "./pages/WorkspaceDetails";
 import WorkspaceConversations from "./pages/WorkspaceConversations";
+import WorkspaceConversationChat from "./pages/WorkspaceConversationChat";
 import Notes from "./pages/Notes";
 import Settings from "./pages/Settings";
 
@@ -52,6 +53,11 @@ function App() {
               <Route
                 path="/workspaces/:workspaceId/conversations"
                 element={<WorkspaceConversations />}
+              />
+
+              <Route
+                path="/workspaces/:workspaceId/conversations/:conversationId"
+                element={<WorkspaceConversationChat />}
               />
 
               <Route

@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   ArrowLeft,
+  ArrowUpRight,
+  FileText,
   MessageSquare,
   Plus,
-  FileText,
+  Sparkles,
   X,
 } from "lucide-react";
 
@@ -91,6 +93,12 @@ export default function WorkspaceConversations() {
     setShowModal(true);
   }
 
+  function closeModal() {
+    if (!creating) {
+      setShowModal(false);
+    }
+  }
+
   async function handleCreateConversation() {
     if (selectedDocumentIds.length === 0) {
       setCreateError("Select at least one completed PDF.");
@@ -106,15 +114,12 @@ export default function WorkspaceConversations() {
         documentIds: selectedDocumentIds,
       });
 
-      setConversations((current) => [
-        newConversation,
-        ...current,
-      ]);
-
+      setConversations((current) => [newConversation, ...current]);
       setShowModal(false);
 
-      // The chat page will be implemented in the next task.
-      // For now, the new conversation remains visible in this list.
+      navigate(
+        `/workspaces/${id}/conversations/${newConversation.id}`
+      );
     } catch {
       setCreateError("Unable to create conversation. Please try again.");
     } finally {
@@ -141,156 +146,246 @@ export default function WorkspaceConversations() {
   }
 
   return (
-    <div className="workspace-conversations-page">
+    <div className="conversations-page">
       <button
-        className="back-button"
+        className="conversations-back-button"
         onClick={() => navigate(`/workspaces/${id}`)}
       >
         <ArrowLeft size={17} />
-        Back to workspace
+        <span>Back to workspace</span>
       </button>
 
-      <div className="conversations-heading">
-        <div>
+      <div className="conversations-page-header">
+        <div className="conversations-heading-content">
+          <div className="conversations-eyebrow">
+            <Sparkles size={14} />
+            STUDY WORKSPACE
+          </div>
+
           <h1>AI Conversations</h1>
+
           <p>
-            {workspace?.name} · Chat with your uploaded study materials.
+            Chat with your study materials in{" "}
+            <strong>{workspace?.name}</strong>.
           </p>
         </div>
 
         <button
-          className="btn btn-primary"
+          type="button"
+          className="btn btn-primary conversations-create-button"
           onClick={openCreateModal}
         >
-          <Plus size={17} />
+          <Plus size={18} />
           New conversation
         </button>
       </div>
 
-      {conversations.length === 0 ? (
-        <div className="workspace-empty">
-          <MessageSquare size={32} />
-          <h3>No conversations yet</h3>
+      <div className="conversations-section-heading">
+        <div>
+          <h2>Your conversations</h2>
           <p>
-            Create a conversation and choose the PDFs you want the AI
-            to use.
+            {conversations.length}{" "}
+            {conversations.length === 1 ? "conversation" : "conversations"}
           </p>
-          <button
-            className="btn btn-primary"
-            onClick={openCreateModal}
-          >
-            Create your first conversation
-          </button>
+        </div>
+      </div>
+
+      {conversations.length === 0 ? (
+        <div className="conversations-empty-state">
+          <div className="conversations-empty-icon">
+            <MessageSquare size={27} />
+          </div>
+
+          <h3>Your study conversations start here</h3>
+
+          <p>
+            Create a conversation, select your completed PDFs, and ask
+            questions about their content.
+          </p>
+
+          <span className="conversations-empty-hint">
+            You can select multiple PDFs for one conversation.
+          </span>
         </div>
       ) : (
         <div className="conversations-grid">
           {conversations.map((conversation) => (
-            <div className="conversation-card" key={conversation.id}>
-              <div className="conversation-card-icon">
-                <MessageSquare size={20} />
+            <button
+              type="button"
+              className="conversation-card"
+              key={conversation.id}
+              onClick={() =>
+                navigate(
+                  `/workspaces/${id}/conversations/${conversation.id}`
+                )
+              }
+            >
+              <div className="conversation-card-top">
+                <div className="conversation-card-icon">
+                  <MessageSquare size={20} />
+                </div>
+
+                <ArrowUpRight
+                  className="conversation-card-arrow"
+                  size={18}
+                />
               </div>
 
-              <div className="conversation-card-content">
-                <h3>{conversation.title}</h3>
+              <h3>{conversation.title}</h3>
 
-                <p>
-                  {conversation.messageCount} messages
-                </p>
+              <p className="conversation-message-count">
+                {conversation.messageCount} messages
+              </p>
 
-                <div className="conversation-document-list">
-                  {conversation.selectedDocuments?.map((document) => (
+              <div className="conversation-card-divider" />
+
+              <div className="conversation-document-list">
+                {conversation.selectedDocuments?.length ? (
+                  conversation.selectedDocuments.map((document) => (
                     <span key={document.id}>
                       <FileText size={13} />
                       {document.originalFilename}
                     </span>
-                  ))}
-                </div>
+                  ))
+                ) : (
+                  <span>No source documents</span>
+                )}
               </div>
-            </div>
+            </button>
           ))}
         </div>
       )}
 
       {showModal && (
         <div
-          className="modal-overlay"
-          onClick={() => !creating && setShowModal(false)}
+          className="conversation-modal-overlay"
+          onClick={closeModal}
         >
           <div
-            className="modal-content"
+            className="conversation-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="conversation-modal-title"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="modal-header">
+            <div className="conversation-modal-header">
               <div>
-                <h2>New conversation</h2>
-                <p>Choose the PDFs for this conversation.</p>
+                <div className="conversation-modal-icon">
+                  <Sparkles size={19} />
+                </div>
+
+                <h2 id="conversation-modal-title">
+                  Create a conversation
+                </h2>
+
+                <p>
+                  Choose the study materials you want the AI to use.
+                </p>
               </div>
 
               <button
-                className="modal-close"
-                onClick={() => setShowModal(false)}
+                type="button"
+                className="conversation-modal-close"
+                onClick={closeModal}
                 disabled={creating}
                 aria-label="Close modal"
               >
-                <X size={20} />
+                <X size={19} />
               </button>
             </div>
 
-            <label htmlFor="conversation-title">
-              Conversation title
-            </label>
+            <div className="conversation-modal-body">
+              <div className="conversation-form-group">
+                <label htmlFor="conversation-title">
+                  Conversation name
+                  <span> (optional)</span>
+                </label>
 
-            <input
-              id="conversation-title"
-              type="text"
-              placeholder="e.g. Understanding Java Collections"
-              value={title}
-              maxLength={200}
-              onChange={(event) => setTitle(event.target.value)}
-            />
-
-            <h3>Select source PDFs</h3>
-
-            {completedDocuments.length === 0 ? (
-              <p>No completed PDFs are available in this workspace.</p>
-            ) : (
-              <div className="conversation-document-options">
-                {completedDocuments.map((document) => (
-                  <label
-                    className="conversation-document-option"
-                    key={document.id}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={selectedDocumentIds.includes(document.id)}
-                      onChange={() => toggleDocument(document.id)}
-                    />
-
-                    <FileText size={18} />
-
-                    <span>{document.originalFilename}</span>
-                  </label>
-                ))}
+                <input
+                  id="conversation-title"
+                  type="text"
+                  placeholder="e.g. Understanding Java Collections"
+                  value={title}
+                  maxLength={200}
+                  onChange={(event) => setTitle(event.target.value)}
+                />
               </div>
-            )}
 
-            {createError && (
-              <p className="form-error">{createError}</p>
-            )}
+              <div className="conversation-document-heading">
+                <div>
+                  <h3>Select source PDFs</h3>
+                  <p>
+                    Choose one or more completed documents.
+                  </p>
+                </div>
 
-            <div className="modal-actions">
+                <span>{selectedDocumentIds.length} selected</span>
+              </div>
+
+              {completedDocuments.length === 0 ? (
+                <div className="conversation-no-documents">
+                  <FileText size={23} />
+                  <p>No completed PDFs available.</p>
+                  <span>
+                    Upload and process a PDF in your workspace first.
+                  </span>
+                </div>
+              ) : (
+                <div className="conversation-document-options">
+                  {completedDocuments.map((document) => {
+                    const selected = selectedDocumentIds.includes(
+                      document.id
+                    );
+
+                    return (
+                      <label
+                        className={`conversation-document-option ${
+                          selected ? "selected" : ""
+                        }`}
+                        key={document.id}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selected}
+                          onChange={() => toggleDocument(document.id)}
+                        />
+
+                        <div className="conversation-document-icon">
+                          <FileText size={18} />
+                        </div>
+
+                        <span>{document.originalFilename}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+
+              {createError && (
+                <p className="conversation-create-error">
+                  {createError}
+                </p>
+              )}
+            </div>
+
+            <div className="conversation-modal-actions">
               <button
-                className="btn"
-                onClick={() => setShowModal(false)}
+                type="button"
+                className="conversation-cancel-button"
+                onClick={closeModal}
                 disabled={creating}
               >
                 Cancel
               </button>
 
               <button
+                type="button"
                 className="btn btn-primary"
                 onClick={handleCreateConversation}
-                disabled={creating || completedDocuments.length === 0}
+                disabled={
+                  creating ||
+                  completedDocuments.length === 0
+                }
               >
                 {creating ? "Creating..." : "Create conversation"}
               </button>
