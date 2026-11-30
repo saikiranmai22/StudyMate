@@ -31,6 +31,7 @@
   --transition: 180ms ease;
 }
 
+
 /* =========================
    LIGHT THEME
 ========================= */
@@ -38,19 +39,19 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg: #F8FAFC;
-  --sidebar: #F1F5F9;
-  --surface: #FFFFFF;
-  --surface-hover: #F1F5F9;
+  --bg: #EDECF5;
+  --sidebar: #E3E1EF;
+  --surface: #F7F6FB;
+  --surface-hover: #EAE8F3;
 
-  --primary: #7C3AED;
-  --primary-hover: #6D28D9;
-  --accent: #0891B2;
+  --primary: #6D5BD0;
+  --primary-hover: #5948B8;
+  --accent: #397E9D;
 
-  --text: #172033;
-  --muted: #64748B;
-  --border: #E2E8F0;
+  --text: #25243B;
+  --muted: #77758E;
+  --border: #D7D4E5;
 
-  --success: #059669;
-  --danger: #DC2626;
+  --success: #25866A;
+  --danger: #CF535B;
 }

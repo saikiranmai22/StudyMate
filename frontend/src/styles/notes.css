@@ -384,3 +384,439 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+
+/* =================================
+   STUDYMATE NOTES - DARK THEME
+================================= */
+
+[data-theme="dark"] .workspace-notes {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .notes-sidebar {
+  background: var(--sidebar);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .notes-sidebar-header h2 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .notes-sidebar-header p,
+[data-theme="dark"] .notes-editor-status,
+[data-theme="dark"] .note-list-info span {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-create-button,
+[data-theme="dark"] .notes-delete-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-create-button:hover {
+  background: var(--surface-hover);
+  color: #b9a8ff;
+}
+
+[data-theme="dark"] .notes-search {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-search input {
+  color: var(--text);
+}
+
+[data-theme="dark"] .note-list-item {
+  color: var(--text);
+}
+
+[data-theme="dark"] .note-list-item:hover {
+  background: var(--surface-hover);
+}
+
+[data-theme="dark"] .note-list-item.active {
+  background: #302957;
+  border-color: #51447f;
+}
+
+[data-theme="dark"] .note-list-icon {
+  color: #b9a8ff;
+}
+
+[data-theme="dark"] .note-list-info p {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-editor {
+  background: var(--surface);
+}
+
+[data-theme="dark"] .notes-editor-header {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .note-title-input {
+  color: var(--text);
+}
+
+[data-theme="dark"] .note-title-input::placeholder,
+[data-theme="dark"] .note-content-input::placeholder {
+  color: #69758e;
+}
+
+[data-theme="dark"] .note-content-input {
+  color: #d3d9e6;
+}
+
+[data-theme="dark"] .notes-editor-footer {
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-empty,
+[data-theme="dark"] .notes-welcome {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-empty p,
+[data-theme="dark"] .notes-welcome h2 {
+  color: var(--text);
+}
+
+[data-theme="dark"] .notes-welcome p {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .notes-welcome-icon {
+  background: #302957;
+  color: #b9a8ff;
+}
+
+[data-theme="dark"] .notes-error {
+  background: #3b2029;
+  border-color: #693440;
+  color: #ffabb5;
+}
+
+[data-theme="dark"] .notes-delete-button:hover {
+  background: #3b2029;
+  color: #ff8b98;
+  border-color: #693440;
+}
+
+[data-theme="dark"] .delete-modal-icon {
+  background: #3b2029;
+  color: #ff8b98;
+}
+
+[data-theme="dark"] .notes-sidebar {
+  border-right-color: var(--border);
+}
+
+
+/* =================================
+   STUDYMATE NOTES - LIGHT THEME
+================================= */
+
+[data-theme="light"] .workspace-notes {
+  background: #f7f6fb;
+  border-color: #d7d4e5;
+  color: #25243b;
+}
+
+[data-theme="light"] .notes-sidebar {
+  background: #e3e1ef;
+  border-color: #d7d4e5;
+}
+
+[data-theme="light"] .notes-editor {
+  background: #f7f6fb;
+}
+
+[data-theme="light"] .notes-sidebar-header h2,
+[data-theme="light"] .notes-empty p,
+[data-theme="light"] .notes-welcome h2 {
+  color: #25243b;
+}
+
+[data-theme="light"] .notes-sidebar-header p,
+[data-theme="light"] .notes-editor-status,
+[data-theme="light"] .note-list-info span {
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-create-button,
+[data-theme="light"] .notes-delete-button {
+  background: #f7f6fb;
+  border-color: #d7d4e5;
+  color: #6d668b;
+}
+
+[data-theme="light"] .notes-search {
+  background: #f7f6fb;
+  border-color: #d7d4e5;
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-search input {
+  color: #25243b;
+}
+
+[data-theme="light"] .note-list-item {
+  color: #302d48;
+}
+
+[data-theme="light"] .note-list-item:hover {
+  background: #eae8f3;
+}
+
+[data-theme="light"] .note-list-item.active {
+  background: #dcd6f0;
+  border-color: #c8bde9;
+}
+
+[data-theme="light"] .note-list-icon {
+  color: #6d5bd0;
+}
+
+[data-theme="light"] .note-list-info p {
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-editor-header {
+  border-color: #d7d4e5;
+}
+
+[data-theme="light"] .note-title-input {
+  color: #25243b;
+}
+
+[data-theme="light"] .note-content-input {
+  color: #46445e;
+}
+
+[data-theme="light"] .note-title-input::placeholder,
+[data-theme="light"] .note-content-input::placeholder {
+  color: #aaa6bd;
+}
+
+[data-theme="light"] .notes-editor-footer {
+  border-color: #d7d4e5;
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-empty,
+[data-theme="light"] .notes-welcome {
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-welcome-icon {
+  background: #e4def6;
+  color: #6d5bd0;
+}
+
+[data-theme="light"] .notes-welcome p {
+  color: #77758e;
+}
+
+[data-theme="light"] .notes-error {
+  background: #fff0f0;
+  border-color: #ffdada;
+  color: #c84949;
+}
+
+[data-theme="light"] .delete-modal-icon {
+  background: #fff0f0;
+  color: #dc4444;
+}
+
+
+/* Rich text editor */
+.rich-text-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 350px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.rich-text-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px;
+  background: var(--surface-hover);
+  border-bottom: 1px solid var(--border);
+}
+
+.rich-toolbar-button,
+.rich-toolbar-color {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.rich-toolbar-button:hover,
+.rich-toolbar-color:hover {
+  background: var(--surface);
+}
+
+.rich-toolbar-button.active {
+  background: var(--primary);
+  color: white;
+}
+
+.rich-toolbar-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rich-toolbar-divider {
+  width: 1px;
+  height: 23px;
+  margin: 0 4px;
+  background: var(--border);
+}
+
+.rich-toolbar-select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.rich-toolbar-color {
+  position: relative;
+  overflow: hidden;
+}
+
+.rich-toolbar-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rich-text-content {
+  flex: 1;
+  min-height: 300px;
+  padding: 20px;
+  outline: none;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-y: auto;
+}
+
+.rich-text-content p {
+  margin: 8px 0;
+}
+
+.rich-text-content h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.rich-text-content h2 {
+  font-size: 23px;
+  font-weight: 650;
+}
+
+.rich-text-content h3 {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.rich-text-content ul,
+.rich-text-content ol {
+  padding-left: 25px;
+}
+
+.rich-text-content blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 14px;
+  color: var(--muted);
+}
+
+.rich-text-content mark {
+  border-radius: 3px;
+  padding: 1px 3px;
+}
+
+.rich-text-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rich-text-content th,
+.rich-text-content td {
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+
+.rich-text-content th {
+  background: var(--surface-hover);
+}
+
+.rich-text-content:focus {
+  outline: none;
+}
+
+.rich-text-content ul {
+  list-style-type: disc !important;
+  padding-left: 28px !important;
+  margin: 10px 0;
+}
+
+.rich-text-content ol {
+  list-style-type: decimal !important;
+  padding-left: 28px !important;
+  margin: 10px 0;
+}
+
+.rich-text-content li {
+  display: list-item !important;
+  padding-left: 4px;
+}
+
+.rich-text-content li p {
+  margin: 4px 0;
+}
+
+/* Workspace Notes header - Dark theme */
+
+[data-theme="dark"] .workspace-notes-page-header span {
+  color: #B9A8E8;
+}
+
+[data-theme="dark"] .workspace-notes-page-header h1 {
+  color: #F1EDFF;
+}
+
+[data-theme="dark"] .workspace-notes-page-header p {
+  color: #B5B0C9;
+}

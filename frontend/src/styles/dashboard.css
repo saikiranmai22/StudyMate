@@ -128,7 +128,7 @@
 }
 
 .section-eyebrow {
-  color: #7774bb;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -136,7 +136,7 @@
 
 .dashboard-section-heading h2 {
   margin: 7px 0 5px;
-  color: #252744;
+  color: var(--text);
   font-size: 22px;
   font-weight: 750;
   letter-spacing: -0.5px;
@@ -144,10 +144,9 @@
 
 .dashboard-section-heading p {
   margin: 0;
-  color: #85869a;
+  color: var(--muted);
   font-size: 13px;
 }
-
 
 /* Feature cards */
 
@@ -239,7 +238,112 @@
   font-weight: 750;
 }
 
+/* Bottom section */
 
+.dashboard-bottom {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-top: 24px;
+  padding: 21px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.dashboard-bottom-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.dashboard-bottom h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.dashboard-bottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bottom-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 10px 14px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 9px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.bottom-action:hover {
+  background: var(--primary-hover);
+}
+
+/* Light theme feature cards */
+
+[data-theme="light"] .workspace-feature {
+  background: #e2dff3;
+  border-color: #cbc5e5;
+}
+
+[data-theme="light"] .documents-feature {
+  background: #dce9f2;
+  border-color: #bfd3e3;
+}
+
+[data-theme="light"] .ai-feature {
+  background: #f0e2d8;
+  border-color: #dfc8b9;
+}
+
+[data-theme="light"] .purple-icon {
+  background: #d1c9eb;
+  color: #5e4a9d;
+}
+
+[data-theme="light"] .blue-icon {
+  background: #c5d9e9;
+  color: #315f83;
+}
+
+[data-theme="light"] .orange-icon {
+  background: #e7cbb9;
+  color: #925735;
+}
+
+[data-theme="light"] .feature-label {
+  color: #66617c;
+}
+
+[data-theme="light"] .dashboard-feature-card h3 {
+  color: #29263e;
+}
+
+[data-theme="light"] .dashboard-feature-card p {
+  color: #5e5b70;
+}
+
+[data-theme="light"] .feature-link {
+  color: #62529b;
+}
 
 /* Responsive */
 
@@ -281,60 +385,52 @@
   }
 }
 
-/* Bottom section */
 
-.dashboard-bottom {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  margin-top: 24px;
-  padding: 21px 24px;
-  border: 1px solid #414657;
-  border-radius: 16px;
-  background: #252a38;
+/* Light theme hero */
+
+[data-theme="light"] .dashboard-hero {
+  background: linear-gradient(
+    115deg,
+    #e1dcf4 0%,
+    #d5d4ee 58%,
+    #c8d8eb 100%
+  );
+  color: #29263e;
 }
 
-.dashboard-bottom-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 47px;
-  height: 47px;
-  flex-shrink: 0;
-  border-radius: 13px;
-  background: #394253;
-  color: #b9d6ed;
+[data-theme="light"] .hero-eyebrow {
+  color: #65568f;
 }
 
-.dashboard-bottom h3 {
-  margin: 0 0 5px;
+[data-theme="light"] .hero-content h1 {
+  color: #29263e;
+}
+
+[data-theme="light"] .hero-content h1 span {
+  color: #6655a4;
+}
+
+[data-theme="light"] .hero-content p {
+  color: #5e5b73;
+}
+
+[data-theme="light"] .hero-button {
+  background: #6655a4;
   color: #ffffff;
-  font-size: 14px;
 }
 
-.dashboard-bottom p {
-  margin: 0;
-  color: #c0c6d2;
-  font-size: 12px;
-  line-height: 1.6;
+[data-theme="light"] .hero-button:hover {
+  background: #55448f;
 }
 
-.bottom-action {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  padding: 10px 14px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: 9px;
-  background: #b9d6ed;
-  color: #202b39;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+[data-theme="light"] .hero-icon-circle {
+  border-color: #6655a430;
+  background: #ffffff35;
+  color: #6655a4;
 }
 
-.bottom-action:hover {
-  background: #d0e5f5;
+[data-theme="light"] .hero-floating-card {
+  background: #f7f6fb;
+  color: #343052;
+  border-color: #d7d4e5;
 }

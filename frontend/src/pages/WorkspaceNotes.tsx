@@ -19,7 +19,7 @@ import {
 } from "../services/noteService";
 
 import type { Note } from "../types/note";
-
+import RichTextEditor from "./RichTextEditor";
 import "../styles/notes.css";
 
 
@@ -30,6 +30,18 @@ interface WorkspaceNotesProps {
 export default function WorkspaceNotes({
   workspaceId,
 }: WorkspaceNotesProps) {
+    const getNotePreview = (html: string) => {
+      return html
+        .replace(/<[^>]*>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/&amp;/g, "&")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
+        .replace(/&quot;/g, '"')
+        .replace(/\s+/g, " ")
+        .trim();
+    };
+
   const [notes, setNotes] = useState<Note[]>([]);
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
 
@@ -229,7 +241,7 @@ export default function WorkspaceNotes({
                 <div className="note-list-info">
                   <strong>{note.title}</strong>
                   <span>{formatDate(note.updatedAt)}</span>
-                  <p>{note.content}</p>
+                  <p>{getNotePreview(note.content).slice(0, 90)}</p>
                 </div>
               </button>
             ))
@@ -285,11 +297,9 @@ export default function WorkspaceNotes({
                 onChange={(e) => setTitle(e.target.value)}
               />
 
-              <textarea
-                className="note-content-input"
-                placeholder="Start writing your notes here..."
+              <RichTextEditor
                 value={content}
-                onChange={(e) => setContent(e.target.value)}
+                onChange={setContent}
               />
 
               <div className="notes-editor-footer">
