@@ -1,44 +1,34 @@
-# StudyMate – AI-Powered Study Workspace
+# StudyMate
 
-StudyMate is an AI-powered study workspace designed to help students learn from their study materials. Students can upload PDF documents, ask questions about their content, receive AI-generated answers with relevant document sources, manage conversations, and save useful information as notes.
+**An AI-powered study workspace that helps students learn from their own study materials.**
 
-The project uses Retrieval-Augmented Generation (RAG) to generate answers grounded in uploaded documents.
+StudyMate is a full-stack web application where students can upload PDF documents, ask questions about their content using AI, and organize their learning through conversations and rich-text notes.
 
 ## Features
 
-### Implemented
-
-- **User Authentication:** Student registration and login using Spring Security, BCrypt password hashing, and JWT authentication.
-- **Workspaces:** Create and manage individual study workspaces.
-- **PDF Upload:** Upload and validate PDF documents.
-- **Text Extraction:** Extract text and page information from PDFs using Apache PDFBox.
-- **Document Chunking:** Split extracted text into smaller overlapping chunks.
-- **Embeddings:** Generate document embeddings using Google's Gemini embedding API.
-- **Semantic Search:** Retrieve relevant document chunks using vector similarity.
-- **RAG Chat:** Ask questions about uploaded documents and receive AI-generated answers grounded in retrieved content.
-- **Source References:** Include retrieved chunk information and page references with AI responses.
-- **Conversation Management:** Create conversations, send messages, retrieve chat history, and delete conversations.
-- **Notes:** Create, view, update, and delete notes. Save AI-generated responses as notes.
-
-### Planned Improvements
-
-- React-based frontend.
-- Hybrid retrieval using BM25 and vector search.
-- Reranking of retrieved document chunks.
-- Improved document chunking and retrieval quality.
-- AI-generated quizzes and flashcards.
-- User activity tracking.
-- Production deployment and persistent cloud storage.
+- **User Authentication** – Secure registration and login using Spring Security, BCrypt password hashing, and JWT.
+- **Study Workspaces** – Create and access separate workspaces for organizing study materials.
+- **PDF Upload** – Upload PDF documents with file validation and text extraction using Apache PDFBox.
+- **AI-Powered Chat** – Ask questions about uploaded study materials using Google's Gemini API.
+- **Retrieval-Augmented Generation (RAG)** – Generate context-aware answers using document chunks and semantic similarity search.
+- **Document Embeddings** – Generate and store document embeddings in MySQL for semantic retrieval.
+- **Source References** – View relevant document sources associated with AI responses.
+- **Conversation History** – Create, access, and delete conversations within workspaces.
+- **Rich-Text Notes** – Create and edit notes with formatting options, headings, lists, text colors, and highlighting.
+- **Save AI Responses** – Save useful AI-generated responses as notes.
+- **Theme Switching** – Switch between light and dark themes.
 
 ## Tech Stack
 
 | Layer | Technologies |
 |---|---|
+| Frontend | React, TypeScript, Vite |
+| UI and Styling | CSS, Tiptap |
 | Backend | Java, Spring Boot |
 | Security | Spring Security, JWT, BCrypt |
 | Database | MySQL |
-| Database Migrations | Flyway |
 | ORM | Spring Data JPA, Hibernate |
+| Database Migrations | Flyway |
 | PDF Processing | Apache PDFBox |
 | AI Integration | Google Gemini API |
 | Embeddings | Gemini Embedding API |
@@ -46,221 +36,195 @@ The project uses Retrieval-Augmented Generation (RAG) to generate answers ground
 | API Testing | Postman |
 | Version Control | Git, GitHub |
 
-## Architecture Overview
-
-StudyMate follows a layered backend architecture.
+## Architecture
 
 ```text
-Client (Postman / Future React Frontend)
-                  |
-                  v
-             Controllers
-                  |
-                  v
-               Services
-                  |
-          +-------+-------+
-          |               |
-          v               v
-     Repositories     Gemini API
-          |
-          v
-        MySQL
-
-PDF Upload
-    |
-    v
-PDF Text Extraction
-    |
-    v
-Text Chunking
-    |
-    v
-Embedding Generation
-    |
-    v
-MySQL (Chunks and Embeddings)
-
-User Question
-    |
-    v
-Question Embedding
-    |
-    v
-Semantic Retrieval
-    |
-    v
-Relevant Document Chunks
-    |
-    v
-Gemini Chat API
-    |
-    v
-Answer with Source References
+                  STUDYMATE
+                      |
+          +-----------+-----------+
+          |                       |
+       Frontend                Backend
+     React + TypeScript       Spring Boot
+          |                       |
+          |                  Spring Security
+          |                       |
+          |                  REST APIs
+          |                       |
+          +-----------------------+
+                      |
+                  MySQL Database
+                      |
+             Documents and Embeddings
+                      |
+                Gemini API
 ```
 
-## RAG Workflow
+## How RAG Works
 
-1. A student uploads a PDF to a workspace.
-2. Apache PDFBox extracts text and page information.
-3. The extracted text is divided into smaller overlapping chunks.
-4. Gemini generates embeddings for the chunks.
-5. The chunks and their embeddings are stored in MySQL.
-6. When a student asks a question, StudyMate generates an embedding for the question.
-7. The system retrieves relevant document chunks using cosine similarity.
-8. The retrieved context and question are sent to Gemini.
-9. Gemini generates an answer based on the retrieved document content.
-10. The answer and source references are stored in the conversation history.
+StudyMate uses Retrieval-Augmented Generation to answer questions based on uploaded study materials.
+
+1. **Upload:** The user uploads a PDF document to a workspace.
+2. **Extraction:** Apache PDFBox extracts the text from the PDF.
+3. **Chunking:** The extracted text is divided into smaller overlapping chunks.
+4. **Embedding:** Gemini generates vector embeddings for the document chunks.
+5. **Storage:** The chunks and their embeddings are stored in MySQL.
+6. **Retrieval:** When the user asks a question, StudyMate generates a query embedding and retrieves relevant document chunks using cosine similarity.
+7. **Generation:** The retrieved context and user question are sent to Gemini to generate an answer.
+8. **Sources:** Relevant document references are returned alongside the AI response.
 
 ## Project Structure
 
 ```text
-src/
-└── main/
-    ├── java/com/studymate/studymate/
-    │   ├── auth/
-    │   ├── user/
-    │   ├── workspace/
-    │   ├── document/
-    │   ├── conversation/
-    │   ├── note/
-    │   └── common/
-    │
-    └── resources/
-        ├── application.properties
-        └── db/
-            └── migration/
+studymate/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── types/
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── src/
+│   └── main/
+│       ├── java/com/studymate/studymate/
+│       │   ├── auth/
+│       │   ├── user/
+│       │   ├── workspace/
+│       │   ├── document/
+│       │   ├── conversation/
+│       │   ├── note/
+│       │   └── common/
+│       │
+│       └── resources/
+│           ├── application.properties
+│           └── db/migration/
+│
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
 ```
-
-The backend follows a layered structure with controllers, services, repositories, entities, and DTOs.
-
-## Prerequisites
-
-Make sure you have the following installed:
-
-- Java 25
-- MySQL 8.0 or later
-- Git
-- IntelliJ IDEA or another Java IDE
-- A Google Gemini API key
 
 ## Getting Started
 
-### 1. Clone the repository
+### Prerequisites
+
+- Java 25 (JDK 25)
+- Node.js and npm
+- MySQL 8 or a compatible MySQL instance
+- Git
+- Google Gemini API key
+
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd studymate
 ```
 
-Replace `YOUR_GITHUB_REPOSITORY_URL` with your actual repository URL.
+### 2. Set Up the Database
 
-### 2. Create the MySQL database
-
-Open MySQL Workbench or your MySQL terminal and execute:
+Create a MySQL database:
 
 ```sql
-CREATE DATABASE studymate;
+CREATE DATABASE studymate_db;
 ```
 
-Flyway manages the database schema through migration scripts when the application starts.
+Flyway automatically runs the database migrations when the backend starts.
 
-### 3. Configure environment variables
+### 3. Configure Environment Variables
 
 Configure the following environment variables before starting the backend:
 
 | Variable | Description |
 |---|---|
-| `DB_USERNAME` | MySQL username |
-| `DB_PASSWORD` | MySQL password |
+| `DB_USERNAME` | MySQL database username |
+| `DB_PASSWORD` | MySQL database password |
+| `JWT_SECRET` | Secure Base64-encoded JWT signing key (at least 32 bytes) |
 | `GEMINI_API_KEY` | Google Gemini API key |
 
-The application reads these values from the environment rather than storing credentials directly in the source code.
+Do not commit actual credentials or API keys to GitHub.
 
-### 4. Configure application properties
+### 4. Run the Backend
 
-Ensure your `application.properties` contains the appropriate environment variable references.
+From the repository root:
 
-For example:
-
-```properties
-spring.datasource.username=${DB_USERNAME}
-spring.datasource.password=${DB_PASSWORD}
-
-gemini.api.key=${GEMINI_API_KEY}
-```
-
-Keep your actual credentials private. Never commit API keys or database passwords to GitHub.
-
-### 5. Run the application
-
-On Windows:
+**Windows:**
 
 ```bash
-mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
-Alternatively, use IntelliJ IDEA to run the main Spring Boot application class.
+**Linux/macOS:**
 
-The backend starts at:
+```bash
+./mvnw spring-boot:run
+```
+
+The backend runs at:
 
 ```text
 http://localhost:8080
 ```
 
+### 5. Run the Frontend
+
+Open a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at the local URL printed by Vite, usually:
+
+```text
+http://localhost:5173
+```
+
 ## API Overview
 
-The backend exposes REST APIs for authentication, workspaces, document management, conversations, and notes.
+StudyMate exposes REST APIs for:
 
-| Feature | Endpoint | Method |
-|---|---|---|
-| Document upload | `/api/workspaces/{workspaceId}/documents` | POST |
-| Create note | `/api/workspaces/{workspaceId}/notes` | POST |
-| Get workspace notes | `/api/workspaces/{workspaceId}/notes` | GET |
-| Save AI response as note | `/api/messages/{messageId}/save-note` | POST |
-| Get note | `/api/notes/{noteId}` | GET |
-| Update note | `/api/notes/{noteId}` | PUT |
-| Delete note | `/api/notes/{noteId}` | DELETE |
+- User registration and authentication
+- Workspace creation and retrieval
+- PDF document uploads
+- Document processing and retrieval
+- AI conversation creation and message handling
+- Conversation history and deletion
+- Note creation, editing, retrieval, and deletion
+- Saving AI responses as notes
 
-Most protected endpoints require a JWT access token in the Authorization header:
-
-```http
-Authorization: Bearer YOUR_JWT_TOKEN
-```
+All protected endpoints require JWT authentication.
 
 ## Security
 
 - Passwords are hashed using BCrypt.
-- JWT-based authentication protects secured endpoints.
-- Spring Security handles authentication and authorization.
-- Workspace and resource ownership are verified before access.
+- JWT is used for authenticated API access.
+- Workspace and resource access is checked against the authenticated user.
 - Gemini API credentials remain on the backend.
-- Uploaded PDF files are validated before processing.
+- Database credentials and JWT secrets are supplied through environment variables.
+- Uploaded documents are validated before processing.
 
-## Testing
+## Future Improvements
 
-Backend APIs have been tested using Postman.
-
-Testing includes:
-
-- User registration and login.
-- Workspace creation and access.
-- PDF upload and processing.
-- Document retrieval and RAG-based question answering.
-- Conversation creation and message history.
-- Note creation, updating, retrieval, and deletion.
-- Saving AI-generated responses as notes.
-- Authentication and cross-user access restrictions.
-- Invalid and unsupported PDF uploads.
-
-## Future Scope
-
-StudyMate will be extended with a React and TypeScript frontend, improved RAG retrieval techniques, AI-generated quizzes and flashcards, and production deployment with persistent cloud storage.
+- Hybrid retrieval using keyword search and vector similarity.
+- Improved retrieval through reranking.
+- Conversational RAG with chat-history-aware retrieval.
+- Improved document chunking and retrieval quality.
+- AI-generated quizzes and flashcards.
+- Learning activity tracking.
+- Profile and account management enhancements.
 
 ## Author
 
-Developed as a personal full-stack project to explore backend engineering, AI integration, and Retrieval-Augmented Generation.
+Developed as a personal full-stack project to explore backend engineering, AI application development, and Retrieval-Augmented Generation.
 
 ---
 
-**StudyMate – Making document-based learning smarter.**
+**StudyMate – Your personal AI-powered study workspace.**
