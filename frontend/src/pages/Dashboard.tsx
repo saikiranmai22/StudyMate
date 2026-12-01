@@ -5,7 +5,6 @@ import {
   FolderKanban,
   MessageSquareText,
   Sparkles,
-  Upload,
   Brain,
   GraduationCap,
 } from "lucide-react";

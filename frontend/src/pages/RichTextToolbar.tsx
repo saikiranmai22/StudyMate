@@ -23,19 +23,6 @@ interface RichTextToolbarProps {
   editor: Editor;
 }
 
-const colors = [
-  "#000000",
-  "#64748b",
-  "#dc2626",
-  "#ea580c",
-  "#ca8a04",
-  "#16a34a",
-  "#0891b2",
-  "#2563eb",
-  "#7c3aed",
-  "#db2777",
-];
-
 export default function RichTextToolbar({
   editor,
 }: RichTextToolbarProps) {

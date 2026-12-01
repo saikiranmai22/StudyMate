@@ -4,7 +4,7 @@ import type {
   CreateConversationRequest,
   Message,
 } from "../types/conversation";
-import { saveAiResponseAsNote } from "../services/noteService";
+
 export async function getConversations(
   workspaceId: number
 ): Promise<Conversation[]> {

@@ -6,7 +6,7 @@ import axios from "axios";
 
 import AuthLayout from "../../components/auth/AuthLayout";
 import { loginUser } from "../../services/authService";
-import { AuthProvider, useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
