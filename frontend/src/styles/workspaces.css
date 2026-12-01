@@ -958,16 +958,46 @@
 }
 
 .conversation-card {
-  cursor: pointer;
-  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 190px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
 }
 
 .conversation-card:hover {
+  transform: translateY(-3px);
   border-color: var(--primary);
-  transform: translateY(-2px);
+  background: var(--surface-hover);
 }
 
-.conversation-card:focus-visible {
+.conversation-card-open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 21px;
+  padding-bottom: 21px;
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.conversation-card-open:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
@@ -1788,4 +1818,80 @@
   .conversation-modal-actions button {
     width: 100%;
   }
+}
+
+.conversation-delete-button {
+  position: absolute;
+  top: 27px;
+  right: 21px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.conversation-delete-button:hover {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.conversation-delete-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Leave space for the delete button */
+.conversation-card-open .conversation-card-arrow {
+  margin-right: 40px;
+}
+
+.delete-conversation-modal {
+  max-width: 460px;
+}
+
+.delete-modal-icon {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.delete-conversation-warning {
+  padding: 12px 14px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.conversation-confirm-delete-button {
+  padding: 10px 16px;
+  color: white;
+  background: #dc4545;
+  border: 1px solid #dc4545;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.conversation-confirm-delete-button:hover {
+  background: #c93636;
+  border-color: #c93636;
+}
+
+.conversation-confirm-delete-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }

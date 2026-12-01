@@ -51,3 +51,9 @@ export async function sendMessage(
 
   return response.data;
 }
+
+export async function deleteConversation(
+  conversationId: number
+): Promise<void> {
+  await api.delete(`/api/conversations/${conversationId}`);
+}

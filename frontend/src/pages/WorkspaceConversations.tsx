@@ -9,11 +9,13 @@ import {
   Plus,
   Sparkles,
   X,
+  Trash2,
 } from "lucide-react";
 
 import {
   getConversations,
   createConversation,
+  deleteConversation,
 } from "../services/conversationService";
 
 import { getDocuments } from "../services/documentService";
@@ -39,6 +41,12 @@ export default function WorkspaceConversations() {
   const [selectedDocumentIds, setSelectedDocumentIds] = useState<number[]>([]);
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState("");
+
+  const [conversationToDelete, setConversationToDelete] =
+    useState<Conversation | null>(null);
+
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   const id = Number(workspaceId);
 
@@ -127,6 +135,28 @@ export default function WorkspaceConversations() {
     }
   }
 
+    async function handleDeleteConversation() {
+      if (!conversationToDelete || deleting) return;
+
+      try {
+        setDeleting(true);
+        setDeleteError("");
+
+        await deleteConversation(conversationToDelete.id);
+
+        setConversations((current) =>
+          current.filter(
+            (conversation) => conversation.id !== conversationToDelete.id)
+        );
+
+        setConversationToDelete(null);
+      } catch {
+        setDeleteError("Unable to delete this conversation. Please try again.");
+      } finally {
+        setDeleting(false);
+      }
+    }
+
   if (loading) {
     return <div className="page-loading">Loading conversations...</div>;
   }
@@ -210,48 +240,62 @@ export default function WorkspaceConversations() {
       ) : (
         <div className="conversations-grid">
           {conversations.map((conversation) => (
-            <button
-              type="button"
-              className="conversation-card"
-              key={conversation.id}
-              onClick={() =>
-                navigate(
-                  `/workspaces/${id}/conversations/${conversation.id}`
-                )
-              }
-            >
-              <div className="conversation-card-top">
-                <div className="conversation-card-icon">
-                  <MessageSquare size={20} />
+            <div className="conversation-card" key={conversation.id}>
+              <button
+                type="button"
+                className="conversation-card-open"
+                onClick={() =>
+                  navigate(
+                    `/workspaces/${id}/conversations/${conversation.id}`
+                  )
+                }
+              >
+                <div className="conversation-card-top">
+                  <div className="conversation-card-icon">
+                    <MessageSquare size={20} />
+                  </div>
+
+                  <ArrowUpRight
+                    className="conversation-card-arrow"
+                    size={18}
+                  />
                 </div>
 
-                <ArrowUpRight
-                  className="conversation-card-arrow"
-                  size={18}
-                />
-              </div>
+                <h3>{conversation.title}</h3>
 
-              <h3>{conversation.title}</h3>
+                <p className="conversation-message-count">
+                  {conversation.messageCount} messages
+                </p>
 
-              <p className="conversation-message-count">
-                {conversation.messageCount} messages
-              </p>
+                <div className="conversation-card-divider" />
 
-              <div className="conversation-card-divider" />
+                <div className="conversation-document-list">
+                  {conversation.selectedDocuments?.length ? (
+                    conversation.selectedDocuments.map((document) => (
+                      <span key={document.id}>
+                        <FileText size={13} />
+                        {document.originalFilename}
+                      </span>
+                    ))
+                  ) : (
+                    <span>No source documents</span>
+                  )}
+                </div>
+              </button>
 
-              <div className="conversation-document-list">
-                {conversation.selectedDocuments?.length ? (
-                  conversation.selectedDocuments.map((document) => (
-                    <span key={document.id}>
-                      <FileText size={13} />
-                      {document.originalFilename}
-                    </span>
-                  ))
-                ) : (
-                  <span>No source documents</span>
-                )}
-              </div>
-            </button>
+              <button
+                type="button"
+                className="conversation-delete-button"
+                aria-label={`Delete ${conversation.title}`}
+                title="Delete conversation"
+                onClick={() => {
+                  setDeleteError("");
+                  setConversationToDelete(conversation);
+                }}
+              >
+                <Trash2 size={17} />
+              </button>
+            </div>
           ))}
         </div>
       )}
@@ -393,6 +437,92 @@ export default function WorkspaceConversations() {
           </div>
         </div>
       )}
+  {conversationToDelete && (
+    <div
+      className="conversation-modal-overlay"
+      onClick={() => {
+        if (!deleting) {
+          setConversationToDelete(null);
+          setDeleteError("");
+        }
+      }}
+    >
+      <div
+        className="conversation-modal delete-conversation-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-conversation-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="conversation-modal-header">
+          <div>
+            <div className="conversation-modal-icon delete-modal-icon">
+              <Trash2 size={19} />
+            </div>
+
+            <h2 id="delete-conversation-title">
+              Delete conversation?
+            </h2>
+
+            <p>
+              Are you sure you want to delete{" "}
+              <strong>{conversationToDelete.title}</strong>?
+              All messages in this conversation will also be
+              permanently deleted.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="conversation-modal-close"
+            onClick={() => {
+              setConversationToDelete(null);
+              setDeleteError("");
+            }}
+            disabled={deleting}
+            aria-label="Close modal"
+          >
+            <X size={19} />
+          </button>
+        </div>
+
+        <div className="conversation-modal-body">
+          <p className="delete-conversation-warning">
+            Your workspace and uploaded PDFs will not be affected.
+          </p>
+
+          {deleteError && (
+            <p className="conversation-create-error">
+              {deleteError}
+            </p>
+          )}
+        </div>
+
+        <div className="conversation-modal-actions">
+          <button
+            type="button"
+            className="conversation-cancel-button"
+            onClick={() => {
+              setConversationToDelete(null);
+              setDeleteError("");
+            }}
+            disabled={deleting}
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            className="conversation-confirm-delete-button"
+            onClick={handleDeleteConversation}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete conversation"}
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
     </div>
   );
 }
