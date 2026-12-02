@@ -135,7 +135,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(
                 List.of(
                         "http://localhost:5173",
-                        "https://study-mate-git-main-sai-kiranmai.vercel.app"
+                        "https://studymate-frontend-git-main-sai-kiranmai.vercel.app",
+                        "https://studymate-frontend-khaki.vercel.app"
                 )
         );
 
