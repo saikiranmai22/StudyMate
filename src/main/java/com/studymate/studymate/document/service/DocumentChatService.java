@@ -10,7 +10,7 @@ import com.studymate.studymate.document.repository.DocumentRepository;
 import com.studymate.studymate.user.entity.User;
 import com.studymate.studymate.workspace.repository.WorkspaceRepository;
 import org.springframework.stereotype.Service;
-import com.studymate.studymate.user.service.AiUsageService;
+//import com.studymate.studymate.user.service.AiUsageService;
 
 import java.util.List;
 
@@ -21,16 +21,15 @@ public class DocumentChatService {
     private final DocumentRetrievalService retrievalService;
     private final DocumentPromptBuilder promptBuilder;
     private final GeminiChatClient geminiChatClient;
-    private final AiUsageService aiUsageService;
+//    private final AiUsageService aiUsageService;
 
-    public DocumentChatService(DocumentRepository documentRepository, WorkspaceRepository workspaceRepository, DocumentRetrievalService retrievalService, DocumentPromptBuilder promptBuilder, GeminiChatClient geminiChatClient,
-                               AiUsageService aiUsageService) {
+    public DocumentChatService(DocumentRepository documentRepository, WorkspaceRepository workspaceRepository, DocumentRetrievalService retrievalService, DocumentPromptBuilder promptBuilder, GeminiChatClient geminiChatClient) {
         this.documentRepository = documentRepository;
         this.workspaceRepository = workspaceRepository;
         this.retrievalService = retrievalService;
         this.promptBuilder = promptBuilder;
         this.geminiChatClient = geminiChatClient;
-        this.aiUsageService=aiUsageService;
+//        this.aiUsageService=aiUsageService;
     }
 
     // Keep existing single-document API working.
@@ -80,7 +79,7 @@ public class DocumentChatService {
         //Build the grounded prompt
         String prompt= promptBuilder.builPRompt(request.question(), chunks);
         //Generate Gemini answer
-        aiUsageService.consumeChatRequest(user.getId());
+//        aiUsageService.consumeChatRequest(user.getId());
 
         String answer = geminiChatClient.generateAnswer(prompt);
 

@@ -7,10 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
-import com.studymate.studymate.user.exception.AiUsageLimitExceededException;
+//import com.studymate.studymate.user.exception.AiUsageLimitExceededException;
 
 import java.util.Map;
-
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -43,12 +42,12 @@ public class GlobalExceptionHandler {
         ));
     }
 
-    @ExceptionHandler(AiUsageLimitExceededException.class)
-    public ResponseEntity<Map<String, String>> handleAiUsageLimitExceeded(
-            AiUsageLimitExceededException ex
-    ) {
-        return ResponseEntity
-                .status(HttpStatus.TOO_MANY_REQUESTS)
-                .body(Map.of("message", ex.getMessage()));
-    }
+//    @ExceptionHandler(AiUsageLimitExceededException.class)
+//    public ResponseEntity<Map<String, String>> handleAiUsageLimitExceeded(
+//            AiUsageLimitExceededException ex
+//    ) {
+//        return ResponseEntity
+//                .status(HttpStatus.TOO_MANY_REQUESTS)
+//                .body(Map.of("message", ex.getMessage()));
+//    }
 }
