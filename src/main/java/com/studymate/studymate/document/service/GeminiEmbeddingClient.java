@@ -91,7 +91,7 @@ public class GeminiEmbeddingClient {
             }
             return embedding;
         }catch (RestClientException e){
-            throw new IllegalStateException("Gemini embedding request failed",e);
+            throw new IllegalStateException("Gemini embedding request failed"+e.getMessage(),e);
         }
     }
 
