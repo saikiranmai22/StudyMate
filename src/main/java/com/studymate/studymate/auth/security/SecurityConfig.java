@@ -76,7 +76,9 @@ public class SecurityConfig {
                         .requestMatchers( //Allows anyone to access these endpoints without a JWT.
                                 HttpMethod.POST,
                                 "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/auth/login",
+                                "/actuator/health"
+
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
