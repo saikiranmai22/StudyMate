@@ -10,7 +10,7 @@ import com.studymate.studymate.document.repository.DocumentRepository;
 import com.studymate.studymate.user.entity.User;
 import com.studymate.studymate.workspace.repository.WorkspaceRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import com.studymate.studymate.user.service.AiUsageService;
 
 import java.util.List;
 
@@ -21,13 +21,16 @@ public class DocumentChatService {
     private final DocumentRetrievalService retrievalService;
     private final DocumentPromptBuilder promptBuilder;
     private final GeminiChatClient geminiChatClient;
+    private final AiUsageService aiUsageService;
 
-    public DocumentChatService(DocumentRepository documentRepository, WorkspaceRepository workspaceRepository, DocumentRetrievalService retrievalService, DocumentPromptBuilder promptBuilder, GeminiChatClient geminiChatClient) {
+    public DocumentChatService(DocumentRepository documentRepository, WorkspaceRepository workspaceRepository, DocumentRetrievalService retrievalService, DocumentPromptBuilder promptBuilder, GeminiChatClient geminiChatClient,
+                               AiUsageService aiUsageService) {
         this.documentRepository = documentRepository;
         this.workspaceRepository = workspaceRepository;
         this.retrievalService = retrievalService;
         this.promptBuilder = promptBuilder;
         this.geminiChatClient = geminiChatClient;
+        this.aiUsageService=aiUsageService;
     }
 
     // Keep existing single-document API working.
@@ -77,7 +80,9 @@ public class DocumentChatService {
         //Build the grounded prompt
         String prompt= promptBuilder.builPRompt(request.question(), chunks);
         //Generate Gemini answer
-        String answer= geminiChatClient.generateAnswer(prompt);
+        aiUsageService.consumeChatRequest(user.getId());
+
+        String answer = geminiChatClient.generateAnswer(prompt);
 
         //Convert retrieved chunks into source DTOs
         List<ChatSourceResponse> sourceResponses= chunks.stream().map(chunk-> new ChatSourceResponse(

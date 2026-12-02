@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.util.List;
+import com.studymate.studymate.user.service.AiUsageService;
 
 @Service
 public class DocumentService {
@@ -31,11 +32,13 @@ public class DocumentService {
     private final DocumentChunkRepository documentChunkRepository;
     private final DocumentEmbeddingService documentEmbeddingService;
     private final DocumentRetrievalService documentRetrievalService;
+    private final AiUsageService aiUsageService;
 
     private static final long MAX_FILE_SIZE= 20L * 1024*1024;
 
     public DocumentService(DocumentRepository documentRepository, WorkspaceRepository workspaceRepository, FileStorageService fileStorageService, PdfProcessingService pdfProcessingService,DocumentChunkingService documentChunkingService,
-                           DocumentChunkRepository documentChunkRepository, DocumentEmbeddingService documentEmbeddingService, DocumentRetrievalService documentRetrievalService) {
+                           DocumentChunkRepository documentChunkRepository, DocumentEmbeddingService documentEmbeddingService, DocumentRetrievalService documentRetrievalService,
+                           AiUsageService aiUsageService) {
         this.documentRepository = documentRepository;
         this.workspaceRepository = workspaceRepository;
         this.fileStorageService = fileStorageService;
@@ -44,6 +47,7 @@ public class DocumentService {
         this.documentChunkRepository = documentChunkRepository;
         this.documentEmbeddingService=documentEmbeddingService;
         this.documentRetrievalService=documentRetrievalService;
+        this.aiUsageService=aiUsageService;
     }
 
     private void validatePdf(MultipartFile file){
@@ -90,6 +94,8 @@ public class DocumentService {
             byte[] pdfBytes=file.getBytes(); //Read uploaded file bytes
             PdfExtractionResult extractionResult=pdfProcessingService.extractText(pdfBytes); //Extract and validate PDF contents
             //If the PDF is corrupt or unsupported, we reject it before saving it to local storage or creating a database record. This avoids storing invalid uploads.
+
+            aiUsageService.consumeDocumentUpload(owner.getId());
 
             //store the pdf
             String storageKey= fileStorageService.store(file);
